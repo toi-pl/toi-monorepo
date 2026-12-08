@@ -1,3 +1,9 @@
+mod logger;
+
 fn main() {
-    println!("Hello, cruel world of practicing programming!");
+    info!("Hello, cruel world of practicing programming!");
+    warn!("this is a warning");
+    error!("this is an error: {}", 12);
+    debug!("debug");
+    trace!("trace");
 }
