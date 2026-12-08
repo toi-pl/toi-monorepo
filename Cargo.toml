@@ -1,0 +1,11 @@
+[package]
+name = "toi"
+version = "0.1.0"
+edition = "2024"
+authors = [
+    "Domiko7 <152535653+Domiko7@users.noreply.github.com>",
+    "sioworker <332519909+sioworker@users.noreply.github.com>",
+    "Tejtex <210125552+Tejtex@users.noreply.github.com>",
+]
+
+[dependencies]
