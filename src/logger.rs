@@ -1,8 +1,10 @@
 use std::fmt;
 use std::io::{IsTerminal, Write};
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU8, Ordering};
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[repr(u8)]
 pub enum Level {
 	Error,
 	Warn,
@@ -23,26 +25,23 @@ impl Level {
 	}
 }
 
-struct Cfg {
-	max: Level,
-	color: bool,
+static MAX: AtomicU8 = AtomicU8::new(Level::Info as u8);
+
+pub fn set_level(l: Level) {
+	MAX.store(l as u8, Ordering::Relaxed);
 }
 
-fn cfg() -> &'static Cfg {
-	static C: OnceLock<Cfg> = OnceLock::new();
-	C.get_or_init(|| {
+fn color() -> bool {
+	static C: OnceLock<bool> = OnceLock::new();
+	*C.get_or_init(|| {
 		let no_color = std::env::var_os("NO_COLOR").is_some();
 		let tty = std::io::stderr().is_terminal();
-		// TODO: add --debug and --trace args
-		Cfg {
-			max: Level::Info,
-			color: !no_color && tty,
-		}
+		!no_color && tty
 	})
 }
 
 pub fn enabled(l: Level) -> bool {
-	l <= cfg().max
+	l as u8 <= MAX.load(Ordering::Relaxed)
 }
 
 pub fn module(p: &str) -> &str {
@@ -60,7 +59,7 @@ pub fn log(l: Level, at: &str, args: fmt::Arguments) {
 	let (tag, col) = l.tag();
 	let mut o = std::io::stderr().lock();
 
-	let _ = if cfg().color {
+	let _ = if color() {
 		writeln!(o, "{col}{tag}\x1b[0m \x1b[2m{at}\x1b[0m {args}")
 	} else {
 		writeln!(o, "{tag} {at} {args}")
