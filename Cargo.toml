@@ -2,6 +2,7 @@
 name = "toi"
 version = "0.1.0"
 edition = "2024"
+license = "GPL-3.0-only"
 authors = [
     "Domiko7 <152535653+Domiko7@users.noreply.github.com>",
     "sioworker <332519909+sioworker@users.noreply.github.com>",
