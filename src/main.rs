@@ -9,8 +9,8 @@ fn main() {
     package::init();
 
     info!("Hello, cruel world of practicing programming!");
-    warn!("this is a warning");
-    error!("this is an error: {}", 12);
-    debug!("debug");
-    trace!("trace");
+    // warn!("this is a warning");
+    // error!("this is an error: {}", 12);
+    // debug!("debug");
+    // trace!("trace");
 }
