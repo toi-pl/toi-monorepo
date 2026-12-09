@@ -3,9 +3,12 @@ mod routes;
 use axum::Router;
 use tokio::net::TcpListener;
 use tokio::signal;
+use tower_http::services::ServeDir;
 
 pub async fn run(port: u16) -> std::io::Result<()> {
-	let app = Router::new().merge(routes::router());
+	let app = Router::new()
+		.merge(routes::router())
+		.nest_service("/static", ServeDir::new("static"));
 	let listener = TcpListener::bind(("0.0.0.0", port)).await?;
 
 	info!("listening on http://{}", listener.local_addr()?);
