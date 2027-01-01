@@ -21,6 +21,8 @@ Fork the repository and create a new branch for your feature or fix.
 
 **Submit a PR**  
 Open a pull request with a clear description of your changes.
+In your pull requests please use the following format: `[part of the project that was mainly changed] brief "title" of the change`
+For example: `[docs] improve README.md`
 
 ---
 
