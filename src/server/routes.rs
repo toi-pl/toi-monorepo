@@ -1,31 +1,17 @@
-use askama::Template;
-use axum::{
-	Router,
-	http::StatusCode,
-	response::{Html, IntoResponse, Response},
-	routing::get,
-};
+use axum::{Json, Router, routing::get};
+use serde::Serialize;
 
 pub fn router() -> Router {
-	Router::new().route("/", get(index))
+    Router::new().route("/api/hello", get(hello))
 }
 
-fn render(t: impl Template) -> Response {
-	match t.render() {
-		Ok(html) => Html(html).into_response(),
-		Err(e) => {
-			error!("template failed: {e}");
-			StatusCode::INTERNAL_SERVER_ERROR.into_response()
-		}
-	}
+#[derive(Serialize)]
+struct HelloResponse {
+    name: String,
 }
 
-#[derive(Template)]
-#[template(path = "index.html")]
-struct Index<'a> {
-	name: &'a str,
-}
-
-async fn index() -> Response {
-	render(Index { name: "World" })
+async fn hello() -> Json<HelloResponse> {
+    Json(HelloResponse {
+        name: "World".to_string(),
+    })
 }
