@@ -1,0 +1,3 @@
+[submodule "anticheat"]
+	path = src/anticheat
+	url = https://github.com/toi-pl/toi-anticheat-base

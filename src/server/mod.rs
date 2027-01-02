@@ -4,8 +4,8 @@ use axum::Router;
 use tokio::net::TcpListener;
 use tokio::signal;
 
-pub async fn run(port: u16) -> std::io::Result<()> {
-	let app = Router::new().merge(routes::router());
+pub async fn run(port: u16, ac: Router) -> std::io::Result<()> {
+	let app = Router::new().merge(routes::router()).merge(ac);
 	let listener = TcpListener::bind(("0.0.0.0", port)).await?;
 
 	info!("listening on http://{}", listener.local_addr()?);
