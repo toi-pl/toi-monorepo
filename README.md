@@ -50,7 +50,8 @@ See [LICENSE](LICENSE) for details.
 
 ## Contributing
 
-Contributions are welcome! Whether you want to fix bugs, or improve the platform, please check out CONTRIBUTORS.md for guidelines on how to get started, commit conventions, and submitting pull requests.
+Contributions are welcome! Whether you want to fix bugs, or improve the platform, please check out [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started, commit conventions, and submitting pull requests.
+The people behind TOI are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## AI Transparency Note
 
