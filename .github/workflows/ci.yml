@@ -2,7 +2,18 @@ name: CI
 
 on:
   push:
+    paths: &paths
+      - "src/**"
+      - "!src/anticheat"
+      - "!src/anticheat/**"
+      - "sandbox/**"
+      - "build.rs"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rustfmt.toml"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths: *paths
 
 env:
   CARGO_TERM_COLOR: always
@@ -28,28 +39,6 @@ jobs:
 
       - name: Build
         run: cargo build --locked
-
-      - name: Test
-        run: cargo test --locked
-
-  anticheat:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: true
-
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - uses: Swatinem/rust-cache@v2
-
-      - name: Format
-        run: cargo fmt --check
-
-      - name: Clippy
-        run: cargo clippy --all-targets --locked
 
       - name: Test
         run: cargo test --locked

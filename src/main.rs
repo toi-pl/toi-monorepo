@@ -2,6 +2,7 @@ mod args;
 #[macro_use]
 mod logger;
 #[cfg(anticheat)]
+#[rustfmt::skip]
 mod anticheat;
 mod package;
 mod server;

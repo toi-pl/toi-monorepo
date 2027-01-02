@@ -1,0 +1,44 @@
+name: Anticheat
+
+on:
+  push:
+    paths: &paths
+      - "src/**"
+      - "sandbox/**"
+      - "build.rs"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rustfmt.toml"
+      - ".gitmodules"
+      - ".github/workflows/anticheat.yml"
+  pull_request:
+    paths: *paths
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  anticheat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: |
+          cargo fmt --check
+          rustfmt --check --edition 2024 --config-path rustfmt.toml src/anticheat/*.rs
+
+      - name: Clippy
+        run: cargo clippy --all-targets --locked
+
+      - name: Test
+        run: cargo test --locked
