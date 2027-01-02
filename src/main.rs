@@ -8,7 +8,7 @@ mod server;
 async fn main() {
 	let args = args::Args::parse();
 	logger::set_level(args.level);
-	package::init();
+	let _packages = package::init();
 	info!("Hello, cruel world of practicing programming!");
 
 	if let Err(e) = server::run(args.port).await {

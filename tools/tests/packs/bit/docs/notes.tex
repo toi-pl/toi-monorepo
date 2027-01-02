@@ -1,0 +1,23 @@
+\textbf{Wyjaśnienie do przykładu.} Potencjalne rekonstrukcje to
+(1) $1 \to 2, 2 \to 1, 3 \to 3$,
+(2) $1 \to 3, 2 \to 1, 3 \to 2$,
+(3) $1 \to 1, 2 \to 3, 3 \to 4$,
+(4) $1 \to 1, 2 \to 3, 3 \to 5$,
+(5) $1 \to 4, 2 \to 3, 3 \to 1$,
+(6) $1 \to 4, 2 \to 3, 3 \to 5$,
+(7) $1 \to 5, 2 \to 3, 3 \to 1$,
+(8) $1 \to 5, 2 \to 3, 3 \to 4$.
+
+\textbf{Testy przykładowe.} Test 0 to test z przykładu powyżej. Poza tym:
+\begin{itemize}
+	\item 1ocen: $n = 5$, $m = 5$, $k = 100$. Bitada oraz Bajtogród mają takie same połączenia. Odpowiedź to $2$.
+	\item 2ocen: $n = 7$, $m = 15$, $k = 10^9$. Bitada oraz Bajtogród to pełne drzewa binarne. Odpowiedź to $24$.
+	\item 3ocen: $n = 3$, $m = 3000$, $k = 121$. Dokładnie $m/2$ wieżowców w Bajtogrodzie tworzy ścieżkę.
+		Każdy wieżowiec na tej ścieżce jest połączony z dokładnie jednym, który się na niej nie znajduje.
+		Odpowiedź to $38$.
+	\item 4ocen: $n = 100$, $m = 3000$, $k = 27$. Zarówno Bitada, jak i Bajtogród tworzą ścieżki. Dokładniej,
+		dla każdego $1 \leq i < n$ istnieje połączenie między domami $i$ oraz $i + 1$. Podobnie, dla każdego
+		$1 \leq i < m$ istnieje połączenie między wieżowcami $i$ oraz $i + 1$. Odpowiedź to $24$.
+\end{itemize}
+
+\textbf{Uwaga:} W tym zadaniu poznasz wynik punktowy swoich zgłoszeń dopiero po zakończeniu zawodów.
